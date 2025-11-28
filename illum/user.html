@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>User Page</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="header">
+      <a href="index.php">
+        <img class="logo" src="assets/img/logo.svg" alt="Illuminos Logo" />
+      </a>
+      <div class="header__nav">
+        <a href="index.php"><h3>MAIN</h3></a>
+        <a href="series.html"><h3>SERIES</h3></a>
+        <a href="films.html"><h3>FILMS</h3></a>
+      </div>
+      <div class="header__user">
+        <a href="user.html">
+          <img src="assets/img/user.svg" alt="User" />
+        </a>
+      </div>
+    </div>
+    <div class="user">
+      <div class="user__info">
+        <div>
+          <img src="assets/img/userpfp.svg" alt="" />
+        </div>
+        <span class="popup" id="togglePopup">
+          <h3>@VanTae</h3>
+          <img src="assets/img/change.svg" alt="" />
+        </span>
+        <div class="popup-info" id="popupInfo" style="display: none">
+          <img src="assets/img/infochange.svg" alt="" />
+        </div>
+        <h3>vantae.95@gmail.com</h3>
+      </div>
+
+      
+      <h4 class="title">Your Favourite</h4>
+      <div class="films">
+        <div class="list">
+          <img src="assets/img/squidGame.svg" alt="Squid Game" />
+          <img src="assets/img/euphoria.svg" alt="Euphoria" />
+          <img src="assets/img/arcane.svg" alt="Arcane" />
+          <img src="assets/img/witcher.svg" alt="The Witcher" />
+        </div>
+      </div>
+      <h4 class="title">You've watched</h4>
+      <div class="films">
+        <div class="list">
+          <img src="assets/img/squidGame.svg" alt="Squid Game" />
+          <img src="assets/img/euphoria.svg" alt="Euphoria" />
+          <img src="assets/img/arcane.svg" alt="Arcane" />
+          <img src="assets/img/witcher.svg" alt="The Witcher" />
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div class="footer__top">
+        <img src="assets/img/footerLogo.svg" alt="Illuminos" />
+        <div class="footer__top_social">
+          <img src="assets/img/facebook.svg" alt="Facebook" />
+          <img src="assets/img/twi.svg" alt="Twitter" />
+          <img src="assets/img/apple.svg" alt="Apple" />
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>ILLUMINOS® | 2025</p>
+      </div>
+    </div>
+    <script>
+      const toggleBtn = document.getElementById("togglePopup");
+      const popupInfo = document.getElementById("popupInfo");
+
+      toggleBtn.addEventListener("click", () => {
+        if (popupInfo.style.display === "none") {
+          popupInfo.style.display = "block";
+        } else {
+          popupInfo.style.display = "none";
+        }
+      });
+    </script>
+  </body>
+</html>

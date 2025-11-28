@@ -1,0 +1,565 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+* {
+  padding: 0;
+  margin: 0;
+  border: none;
+  box-sizing: border-box;
+}
+
+/* === Обязательно: сбрасываем цвет по умолчанию только где нужно === */
+body,
+h1, h2, h3, h4, p, li, a {
+  color: white;
+}
+
+body {
+  font-family: "Montserrat", sans-serif;
+  background-color: #000;
+  margin: 0;
+  padding: 0;
+  /* Убираем max-width и display: flex — они ломают модальные страницы */
+}
+
+/* === Текстовые стили === */
+h1, h2, h3, h4, p, li, ul, a {
+  font-family: "Montserrat", sans-serif;
+  font-style: normal;
+}
+
+h4 { font-size: 40px; }
+h1 { font-size: 64px; }
+h2 { font-size: 36px; }
+h3 { font-size: 20px; }
+p, li { font-size: 16px; }
+
+a {
+  text-decoration: none;
+  color: white;
+}
+
+/* === Стили для главной страницы (index.php) === */
+.App {
+  overflow: hidden;
+}
+
+/* ===== Header ===== */
+.header {
+  display: flex;
+  padding: 15px 60px 0;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header__nav {
+  display: flex;
+  gap: 20px;
+}
+
+.header__nav h3,
+.header__nav a {
+  font-weight: normal;
+  white-space: nowrap;
+}
+
+/* ===== Banner ===== */
+.banner {
+  margin-top: 5px;
+  width: 100%;
+  height: 779px;
+  padding-left: 60px;
+  background-size: cover;
+  background-position: center;
+}
+
+.banner__title {
+  padding-top: 212px;
+  width: 359px;
+  height: 122px;
+  font-weight: bold;
+}
+
+.banner__bottom {
+  padding-top: 142px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.banner__bottom_desc {
+  width: 513px;
+}
+
+.banner__bottom_desc_title {
+  font-weight: bold;
+}
+
+.banner__bottom_desc_text {
+  font-weight: normal;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.banner__bottom_desc button {
+  margin-top: 30px;
+  width: 195px;
+  height: 50px;
+  background-color: black;
+  color: white;
+  cursor: pointer;
+  border: none;
+}
+
+.banner__bottom_desc button h3 {
+  font-weight: normal;
+}
+
+.banner__bottom_desc button:hover {
+  background-color: #ca529a;
+}
+
+.banner__bottom_desc button:first-of-type {
+  margin-left: 10px;
+}
+
+.banner__bottom_side {
+  padding-right: 100px;
+}
+
+.banner__bottom_side h3 {
+  font-weight: normal;
+  padding-bottom: 10px;
+}
+
+/* ===== Film List ===== */
+.list {
+  display: flex;
+  width: 1366px;
+  gap: 10px;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+.list img {
+  width: 334px;
+  height: 188px;
+  object-fit: cover;
+}
+
+/* ===== Film Description ===== */
+.filmDesc {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  margin: 0 60px;
+}
+
+.filmDesc__item {
+  margin-top: 50px;
+  display: grid;
+  grid-template-columns: 334px 917px;
+  gap: 11px;
+  align-items: center;
+}
+
+.filmDesc__item_info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.filmDesc__item_info_top {
+  display: flex;
+  gap: 1rem;
+}
+
+.filmDesc__item_info_top h3 {
+  font-weight: normal;
+}
+
+.filmDesc__item_info_text h3 {
+  font-weight: normal;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* ===== Search ===== */
+.search__bar {
+  display: flex;
+  width: 1320px;
+  height: 52px;
+  background-color: #252525;
+  align-items: center;
+  margin: 38px auto 0;
+  padding-left: 30px;
+}
+
+.search__bar input::placeholder {
+  font-size: 20px;
+  font-family: "Montserrat", sans-serif;
+  color: #999;
+}
+
+.search__input {
+  background: transparent;
+  font-size: 20px;
+  font-family: "Montserrat", sans-serif;
+  width: 900px;
+  color: white;
+  border: none;
+  outline: none;
+}
+
+.search__bar_lupa {
+  margin-left: 36px;
+}
+
+/* ===== МОДАЛЬНЫЕ СТРАНИЦЫ: регистрация и вход ===== */
+
+/* Фон затемнения */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+/* Контейнер формы */
+.modal-content {
+  background-color: #111;
+  border: 1px solid rgba(202, 82, 154, 0.3);
+  border-radius: 5px;
+  max-width: 1324px;
+  width: 100%;
+}
+
+/* Внутреннее содержимое */
+.modal-text-content {
+  width: 537px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0 auto;
+  padding: 40px 63px 58px;
+}
+
+.modal-text-content h2 {
+  font-size: 28px;
+  margin-bottom: 30px;
+  text-align: center;
+  color: white;
+}
+
+.modal-text-content h2 span {
+  color: #ca529a;
+}
+
+.modal-text-content form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+}
+
+.modal-text-content form input {
+  width: 100%;
+  max-width: 352px;
+  height: 54px;
+  border-radius: 15px;
+  padding-left: 30px;
+  background-color: #fff;
+  font-family: "Montserrat", sans-serif;
+  font-size: 16px;
+  color: #000;
+}
+
+.modal-text-content form input::placeholder {
+  color: #999;
+  font-family: "Montserrat", sans-serif;
+}
+
+.modal-text-content form button {
+  width: 100%;
+  max-width: 382px;
+  height: 54px;
+  background-color: #fff;
+  color: #ca529a;
+  font-weight: bold;
+  font-size: 16px;
+  border-radius: 15px;
+  border: none;
+  cursor: pointer;
+  font-family: "Montserrat", sans-serif;
+  text-transform: uppercase;
+}
+
+.copy {
+  padding-top: 100px;
+  display: flex;
+  width: 100%;
+  max-width: 681px;
+  justify-content: space-between;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 14px;
+}
+
+/* Сообщения об ошибках и успехе */
+.error,
+.success {
+  padding: 10px 20px;
+  border-radius: 5px;
+  margin-bottom: 20px;
+  text-align: center;
+  width: 100%;
+  max-width: 382px;
+  font-family: "Montserrat", sans-serif;
+}
+
+.error {
+  color: #ff5555;
+  background-color: rgba(255, 85, 85, 0.1);
+}
+
+.success {
+  color: #4caf50;
+  background-color: rgba(76, 175, 80, 0.1);
+}
+
+/* ===== Footer ===== */
+.footer__top {
+  margin-top: 40px;
+  display: flex;
+  align-items: center;
+  padding: 0 60px;
+  justify-content: space-between;
+  background-color: #ca529a;
+  height: 80px;
+}
+
+.footer__top_social {
+  display: flex;
+  gap: 15px;
+  cursor: pointer;
+}
+
+.footer__bottom {
+  height: 28px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-size: 14px;
+}
+
+/* ===== Common ===== */
+.films {
+  margin: 0 60px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.title {
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 20px;
+}
+
+.hr-main {
+  margin: 40px auto 0;
+  width: 1320px;
+  border: none;
+  border-bottom: 2px solid #ca529a;
+}
+
+/* Кнопки */
+button {
+  font-family: "Montserrat", sans-serif;
+  cursor: pointer;
+}
+
+/* ===== User Page ===== */
+.user {
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.user__info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.user__info span {
+  display: flex;
+  gap: 10px;
+}
+
+.user__info div img {
+  width: 185px;
+  height: 185px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.user .title {
+  display: flex;
+  align-self: start;
+  text-transform: uppercase;
+  margin-top: 50px;
+  margin-left: 75px;
+  color: white;
+  font-weight: normal;
+  margin-bottom: 25px;
+  /* text-transform: none; */
+}
+
+
+/* === Subscription Modal === */
+#subscription-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+
+#subscription-modal .modal-content {
+  background: #121212;
+  color: white;
+  padding: 30px;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 500px;
+  position: relative;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+#subscription-modal .modal-close-button {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 28px;
+  color: #aaa;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+#subscription-modal .modal-close-button:hover {
+  color: white;
+}
+
+#subscription-modal label {
+  display: block;
+  margin-top: 16px;
+  margin-bottom: 6px;
+  font-size: 14px;
+  color: #ccc;
+}
+
+#subscription-modal input {
+  width: 100%;
+  padding: 12px;
+  background: #222;
+  border: 1px solid #444;
+  border-radius: 6px;
+  color: white;
+  font-size: 16px;
+}
+
+#subscription-modal .form-row {
+  display: flex;
+  gap: 12px;
+}
+
+#subscription-modal .form-row div {
+  flex: 1;
+}
+
+#subscription-modal button[type="submit"] {
+  width: 100%;
+  padding: 14px;
+  background: #ff0055;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  margin-top: 24px;
+  cursor: pointer;
+}
+
+#subscription-modal button[type="submit"]:hover {
+  background: #e00040;
+}
+
+.sign{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.sign__bottom {
+  margin-top: 43px;
+  width: 982px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+}
+
+.sign__bottom h3 {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.sign__bottom_sub {
+  display: flex;
+  margin-left: auto;
+  margin-right: auto;
+  justify-content: end;
+  /* margin-right: 72px; */
+  gap: 40px;
+  margin-bottom: 20px;
+}
+
+.sign__bottom_row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 44px;
+  padding-right: 80px;
+  padding-left: 20px;
+}
+
+.sign__bottom_row div {
+  display: flex;
+  gap: 94px;
+}
+
+.even-row {
+  background-color: #1f1f1f;
+}
+
+.odd-row {
+  background-color: #000000;
+}
+
+.plan-btn{
+  background-color: #ca529a;
+  color: white;
+width: 100px;
+height: 30px;
+}
